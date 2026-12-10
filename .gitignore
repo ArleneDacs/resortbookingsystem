@@ -6,3 +6,6 @@ storage/public/payment-media/*
 .env
 .env.*
 !.env.example
+
+.vercel
+.env*

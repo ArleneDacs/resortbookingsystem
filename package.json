@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "vite",
     "api": "node server/index.mjs",
+    "db:migrate": "node server/migrate-postgres.mjs",
     "dev:full": "concurrently -k \"npm:api\" \"npm:dev\"",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
@@ -20,6 +21,7 @@
     "lucide-react": "latest",
     "multer": "^2.5.0",
     "nodemailer": "^7.0.0",
+    "pg": "^8.23.1",
     "react": "latest",
     "react-dom": "latest",
     "sql.js": "^1.17.0",
