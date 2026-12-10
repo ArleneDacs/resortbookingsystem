@@ -1,0 +1,8 @@
+node_modules/
+dist/
+data/*.sqlite
+storage/private/*
+storage/public/payment-media/*
+.env
+.env.*
+!.env.example
