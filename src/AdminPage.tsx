@@ -343,7 +343,7 @@ export default function AdminPage({ onExit }: { onExit: () => void }) {
         <header className="admin-topbar"><div><span className="admin-overline">Romes Villa / Admin</span><h1>{navItems.find((item) => item.id === tab)?.label}</h1></div><div className="admin-user"><div><strong>{user?.name || 'Staff member'}</strong><span>{user?.role || 'authenticated'}</span></div><button onClick={logout} aria-label="Sign out"><LogOut size={17} /></button></div></header>
         {notice && <div className="admin-notice"><Check size={15} /> {notice}</div>}
         {error && <div className="admin-error admin-global-error"><X size={15} /> {error}</div>}
-        <div className="admin-toolbar"><span>{loading ? 'Syncing with the reservation database…' : 'Live local database'}</span><button onClick={() => loadData()}><RefreshCw size={15} /> Refresh</button></div>
+        <div className="admin-toolbar"><span>{loading ? 'Syncing with the reservation database…' : 'Live reservation database'}</span><button onClick={() => loadData()}><RefreshCw size={15} /> Refresh</button></div>
 
         {tab === 'details' && <ResortDetailsPanel settings={settings} setSettings={setSettings} canWrite={Boolean(canWrite)} onSave={saveSettings} />}
 
