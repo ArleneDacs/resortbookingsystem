@@ -181,7 +181,7 @@ h2 { margin: 0; font-family: 'Playfair Display', Georgia, serif; color: var(--gr
 .gallery-trail-wrap:hover .gallery-trail-image { opacity: 1; transform: translate(-50%, -50%) rotate(-4deg) scale(1.02); }
 .gallery-trail-image img { width: 100%; height: 100%; object-fit: cover; }
 .gallery-list { border-top: 1px solid var(--line); }
-.gallery-row { position: relative; z-index: 1; display: grid; grid-template-columns: 70px 1fr 240px 24px; align-items: center; width: 100%; min-height: 82px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--green); text-align: left; transition: padding .3s ease, color .3s ease; }
+.gallery-row { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr 240px 24px; align-items: center; width: 100%; min-height: 82px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--green); text-align: left; transition: padding .3s ease, color .3s ease; }
 .gallery-row:hover { padding-inline: 13px; color: var(--gold); }
 .gallery-index { color: var(--gold); font-family: 'DM Mono', monospace; font-size: 10px; }
 .gallery-title { font-family: 'Playfair Display', serif; font-size: 27px; }
@@ -219,11 +219,11 @@ blockquote { max-width: 760px; margin: 30px 0 32px; font-family: 'Playfair Displ
 .faq-heading p { max-width: 240px; margin: 28px 0 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
 .faq-list { border-top: 1px solid var(--line); }
 .faq-item { border-bottom: 1px solid var(--line); }
-.faq-item button { display: grid; grid-template-columns: 42px 1fr 20px; align-items: center; gap: 16px; width: 100%; min-height: 79px; padding: 0; border: 0; background: transparent; color: var(--green); text-align: left; }
+.faq-item button { display: grid; grid-template-columns: 1fr 20px; align-items: center; gap: 16px; width: 100%; min-height: 79px; padding: 0; border: 0; background: transparent; color: var(--green); text-align: left; }
 .faq-item button > span { color: var(--gold); font-family: 'DM Mono', monospace; font-size: 10px; }
 .faq-item button strong { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 500; }
 .faq-item button svg { justify-self: end; color: var(--gold); }
-.faq-item p { max-width: 610px; margin: -5px 0 23px 58px; color: var(--muted); font-size: 13px; line-height: 1.7; }
+.faq-item p { max-width: 610px; margin: -5px 0 23px; color: var(--muted); font-size: 13px; line-height: 1.7; }
 
 .location-section { position: relative; min-height: 575px; display: flex; align-items: center; color: var(--cream); }
 .location-image, .location-overlay { position: absolute; inset: 0; }
@@ -498,7 +498,7 @@ blockquote { max-width: 760px; margin: 30px 0 32px; font-family: 'Playfair Displ
   .amenity-number { grid-column: 1; grid-row: 1; padding-top: 4px; }
   .amenity-arrow { grid-column: 3; grid-row: 1; }
   .gallery-trail-image { width: 130px; height: 175px; }
-  .gallery-row { grid-template-columns: 42px 1fr 22px; min-height: 73px; }
+  .gallery-row { grid-template-columns: 1fr 22px; min-height: 73px; }
   .gallery-category { display: none; }
   .gallery-title { font-size: 22px; }
   .stacking-cards { min-height: 390px; margin-inline: -4px; }

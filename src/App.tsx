@@ -44,7 +44,6 @@ const demoConfig = {
   email: 'hello@yourresort.com',
   phone: '+63 900 000 0000',
   facebookUrl: 'https://www.facebook.com/profile.php?id=61586592249822',
-  modeLabel: 'Preview environment · content is configurable',
 }
 
 const gallery = [
@@ -373,9 +372,6 @@ function App() {
 
       {page === 'home' ? <HomePage onBook={openBooking} onSection={goToSection} /> : page === 'booking' ? <FunctionalBookingPage onBack={() => { window.history.pushState({}, '', '/'); setPage('home') }} /> : <TrackerPage onBack={() => { window.history.pushState({}, '', '/'); setPage('home') }} />}
 
-      <div className="demo-ribbon">
-        <Sparkles size={13} /> {demoConfig.modeLabel}
-      </div>
     </div>
   )
 }
@@ -439,7 +435,7 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
           <div className="hero-scroll-cue"><span>Scroll to wander</span><ArrowDown size={15} /></div>
         </div>
         <div className="hero-booking-tease reveal reveal-delay-1">
-          <div className="tease-topline"><span>Begin with a date</span><span>01 / 03</span></div>
+          <div className="tease-topline"><span>Begin with a date</span><span>Plan your stay</span></div>
           <div className="tease-fields">
             <div><span>Arrival</span><strong>Choose a date</strong></div>
             <div><span>Stay type</span><strong>Daylight escape</strong></div>
@@ -449,7 +445,7 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
       </section>
 
       <section className="intro-section page-container reveal" id="about">
-        <div className="section-kicker">01 / The villa</div>
+        <div className="section-kicker">The villa</div>
         <div className="intro-grid">
           <div className="intro-heading">
             <h2>A little more<br /><em>room to breathe.</em></h2>
@@ -463,7 +459,7 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
         </div>
         <div className="intro-image-wrap">
           <img className="resort-photo" src={poolPhoto} alt="Romes Villa pool and garden" />
-          <div className="image-caption"><span>01</span><span>The art of staying in</span><span>Romes Villa</span></div>
+          <div className="image-caption"><span>Featured</span><span>The art of staying in</span><span>Romes Villa</span></div>
         </div>
       </section>
 
@@ -476,7 +472,7 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
       <section className="experience-section page-container" id="experience">
         <div className="section-heading-row reveal">
           <div>
-            <div className="section-kicker">02 / The experience</div>
+            <div className="section-kicker">The experience</div>
             <h2>Nothing<br /><em>overdone.</em></h2>
           </div>
           <p>Come for the space.<br />Stay for how it makes<br />you feel.</p>
@@ -484,7 +480,6 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
         <div className="amenity-list">
           {amenities.map((amenity, index) => (
             <article className={`amenity-item reveal reveal-delay-${index + 1}`} key={amenity.number}>
-              <div className="amenity-number">{amenity.number}</div>
               <div className="amenity-image"><img className="resort-photo" src={amenity.image} alt={amenity.title} /></div>
               <div className="amenity-copy"><h3>{amenity.title}</h3><p>{amenity.text}</p></div>
               <ArrowUpRight className="amenity-arrow" size={20} />
@@ -496,7 +491,7 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
       <section className="exploded-section page-container reveal" id="exploded">
         <div className="exploded-heading">
           <div>
-            <div className="section-kicker">03 / The layout</div>
+            <div className="section-kicker">The layout</div>
             <h2>Every part<br /><em>has a place.</em></h2>
           </div>
           <div className="exploded-intro">
@@ -511,19 +506,19 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
           <div className="exploded-ground" />
           <div className="exploded-layer exploded-layer-garden">
             <img className="resort-photo" src={gardenPhoto} alt="Romes Villa garden path" />
-            <span>01 / Garden</span>
+            <span>Garden</span>
           </div>
           <div className="exploded-layer exploded-layer-pool">
             <img className="resort-photo" src={poolWaterfallPhoto} alt="Romes Villa pool waterfall" />
-            <span>02 / Pool</span>
+            <span>Pool</span>
           </div>
           <div className="exploded-layer exploded-layer-villa">
             <img className="resort-photo" src={resortHero} alt="Romes Villa courtyard" />
-            <span>03 / Villa</span>
+            <span>Villa</span>
           </div>
           <div className="exploded-layer exploded-layer-pavilion">
             <img className="resort-photo" src={pavilionPhoto} alt="Romes Villa bamboo pavilion" />
-            <span>04 / Pavilion</span>
+            <span>Pavilion</span>
           </div>
           <div className="exploded-label"><span>Romes Villa Resort</span><small>Private day tours · overnight stays · celebrations</small></div>
         </div>
@@ -532,7 +527,7 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
       <section className="packages-section" id="packages">
         <div className="page-container">
           <div className="section-heading-row reveal">
-            <div><div className="section-kicker">04 / Choose your pace</div><h2>Stay a while.<br /><em>Your way.</em></h2></div>
+            <div><div className="section-kicker">Choose your pace</div><h2>Stay a while.<br /><em>Your way.</em></h2></div>
             <p>Configurable packages<br />for the shape of your day.</p>
           </div>
           <div className="package-grid">
@@ -553,26 +548,26 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
       </section>
 
       <section className="gallery-section page-container" id="gallery">
-        <div className="section-heading-row reveal"><div><div className="section-kicker">05 / A sense of place</div><h2>Seen in<br /><em>between.</em></h2></div><p>Some moments are<br />better left unplanned.</p></div>
+        <div className="section-heading-row reveal"><div><div className="section-kicker">A sense of place</div><h2>Seen in<br /><em>between.</em></h2></div><p>Some moments are<br />better left unplanned.</p></div>
         <div className="gallery-trail-wrap reveal" onMouseMove={(event) => {
           const rect = event.currentTarget.getBoundingClientRect()
           setTrailPosition({ x: ((event.clientX - rect.left) / rect.width) * 100, y: ((event.clientY - rect.top) / rect.height) * 100 })
         }}>
           <div className="gallery-trail-image" style={{ left: `${trailPosition.x}%`, top: `${trailPosition.y}%` }}><img className="resort-photo" src={trailImage} alt="Gallery preview" /></div>
           <div className="gallery-list">
-            {gallery.map((item, index) => <button className={`gallery-row ${index === 0 ? 'is-active' : ''}`} key={item.title} onMouseEnter={() => setTrailImage(item.image)}><span className="gallery-index">0{index + 1}</span><span className="gallery-title">{item.title}</span><span className="gallery-category">{item.category}</span><ArrowUpRight size={18} /></button>)}
+            {gallery.map((item, index) => <button className={`gallery-row ${index === 0 ? 'is-active' : ''}`} key={item.title} onMouseEnter={() => setTrailImage(item.image)}><span className="gallery-title">{item.title}</span><span className="gallery-category">{item.category}</span><ArrowUpRight size={18} /></button>)}
           </div>
         </div>
       </section>
 
       <section className="process-section page-container reveal">
-        <div className="section-kicker">06 / How it works</div>
+        <div className="section-kicker">How it works</div>
         <div className="process-layout">
           <div><h2>From maybe<br />to <em>see you soon.</em></h2><p className="process-intro">A considered booking journey, so the anticipation feels as good as the arrival.</p><button className="text-link" onClick={onBook}>Start your booking <ArrowUpRight size={16} /></button></div>
           <div className="stacking-cards">
-            <div className="process-card process-card-back"><span>03</span><strong>Arrive & settle in</strong><p>Receive your confirmation, directions and a stay designed around you.</p></div>
-            <div className="process-card process-card-mid"><span>02</span><strong>Make it yours</strong><p>Choose a package, share your details and add the little things that matter.</p></div>
-            <div className="process-card process-card-front"><span>01</span><strong>Find your date</strong><p>See live availability and choose the pace that feels right for your people.</p><ArrowUpRight size={20} /></div>
+            <div className="process-card process-card-back"><strong>Arrive & settle in</strong><p>Receive your confirmation, directions and a stay designed around you.</p></div>
+            <div className="process-card process-card-mid"><strong>Make it yours</strong><p>Choose a package, share your details and add the little things that matter.</p></div>
+            <div className="process-card process-card-front"><strong>Find your date</strong><p>See live availability and choose the pace that feels right for your people.</p><ArrowUpRight size={20} /></div>
           </div>
         </div>
       </section>
@@ -582,14 +577,14 @@ function HomePage({ onBook, onSection }: { onBook: () => void; onSection: (id: s
       </section>
 
       <section className="faq-section page-container" id="contact">
-        <div className="faq-heading reveal"><div className="section-kicker">07 / Good to know</div><h2>Questions,<br /><em>answered.</em></h2><p>We want the booking part to feel as easy as the stay itself.</p></div>
-        <div className="faq-list reveal reveal-delay-1">{faqs.map((faq, index) => <div className={`faq-item ${activeFaq === index ? 'is-open' : ''}`} key={faq.question}><button onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}><span>0{index + 1}</span><strong>{faq.question}</strong>{activeFaq === index ? <Minus size={18} /> : <Plus size={18} />}</button>{activeFaq === index && <p>{faq.answer}</p>}</div>)}</div>
+        <div className="faq-heading reveal"><div className="section-kicker">Good to know</div><h2>Questions,<br /><em>answered.</em></h2><p>We want the booking part to feel as easy as the stay itself.</p></div>
+        <div className="faq-list reveal reveal-delay-1">{faqs.map((faq, index) => <div className={`faq-item ${activeFaq === index ? 'is-open' : ''}`} key={faq.question}><button onClick={() => setActiveFaq(activeFaq === index ? -1 : index)}><strong>{faq.question}</strong>{activeFaq === index ? <Minus size={18} /> : <Plus size={18} />}</button>{activeFaq === index && <p>{faq.answer}</p>}</div>)}</div>
       </section>
 
       <section className="location-section">
         <div className="location-image" style={{ backgroundImage: `url(${gardenPhoto})` }} aria-hidden="true" />
         <div className="location-overlay" />
-        <div className="page-container location-content reveal"><div className="section-kicker eyebrow-light">08 / Find your way</div><h2>A little off<br /><em>the usual path.</em></h2><div className="location-details"><MapPin size={17} /><div><strong>{resortLocation}</strong><span>{siteSettings.resort_contact || 'Contact the resort for directions and arrival details.'}</span></div></div>{siteSettings.map_url ? <a className="button-cream" href={siteSettings.map_url} target="_blank" rel="noreferrer">Open directions <ArrowUpRight size={16} /></a> : <button className="button-cream" onClick={onBook}>Plan your escape <ArrowUpRight size={16} /></button>}</div>
+        <div className="page-container location-content reveal"><div className="section-kicker eyebrow-light">Find your way</div><h2>A little off<br /><em>the usual path.</em></h2><div className="location-details"><MapPin size={17} /><div><strong>{resortLocation}</strong><span>{siteSettings.resort_contact || 'Contact the resort for directions and arrival details.'}</span></div></div>{siteSettings.map_url ? <a className="button-cream" href={siteSettings.map_url} target="_blank" rel="noreferrer">Open directions <ArrowUpRight size={16} /></a> : <button className="button-cream" onClick={onBook}>Plan your escape <ArrowUpRight size={16} /></button>}</div>
       </section>
 
       <footer className="site-footer"><div className="page-container"><div className="footer-top"><Logo light /><div className="footer-tagline">A private place<br /><em>to come back to.</em></div><div className="footer-socials"><a href={demoConfig.facebookUrl} target="_blank" rel="noreferrer" aria-label="Romes Villa Resort on Facebook"><Camera size={18} /></a><a href="#contact" aria-label="Contact"><AtSign size={18} /></a><a href={`mailto:${demoConfig.email}`} aria-label="Email"><Mail size={18} /></a></div></div><div className="footer-bottom"><div><span>{demoConfig.email}</span><span>{demoConfig.phone}</span></div><div><a href="#contact">Policies</a><a href="#contact">Privacy</a><span>© 2026 Romes Villa Resort</span></div></div></div></footer>
@@ -827,10 +822,10 @@ function FunctionalBookingPage({ onBack }: { onBack: () => void }) {
     <div className="booking-layout">
       <div className="booking-main">
         <div className="booking-schedule-strip"><Clock3 size={15} /><span>Selected package schedule</span><strong>{selectedPackage.name} · {selectedPackage.checkInTime}–{selectedPackage.checkOutTime}</strong></div>
-        <div className="stepper">{['Date', 'Package', 'Details', 'Review', 'Payment'].map((label, index) => <button key={label} className={step === index + 1 ? 'is-active' : step > index + 1 ? 'is-complete' : ''} onClick={() => step > index + 1 && setStep(index + 1)}><span>{step > index + 1 ? <Check size={13} /> : `0${index + 1}`}</span>{label}</button>)}</div>
-        {step === 1 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Step 01</p><h2>Find your date</h2></div><span className="panel-status"><i className="status-dot available-dot" /> Live availability</span></div><div className="calendar-head"><button disabled={calendarMonthPrefix === currentMonthPrefix} onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}><ArrowLeft size={16} /></button><strong>{monthLabel}</strong><button onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}><ArrowRight size={16} /></button></div><div className="calendar-weekdays">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => <span key={day}>{day}</span>)}</div><div className="calendar-grid">{cells.map((date, index) => date ? (() => { const key = toDateKey(date); const status = dateStatus(date); const slots = slotStatusFor(date); const pricing = availabilityPricing[key]; return <button key={key} disabled={status !== 'available'} className={`calendar-day ${status} ${selectedDate === key ? 'selected' : ''}`} onClick={() => setSelectedDate(key)} title={`Morning: ${slots.morning} · Night: ${slots.night} · Overnight: ${slots.overnight}`}><span>{date.getDate()}</span>{pricing?.promoActive && <small className="calendar-promo-mark">%</small>}<i className={`calendar-slot morning-slot ${slots.morning}`} /><i className={`calendar-slot night-slot ${slots.night}`} /><i className={`calendar-slot overnight-slot ${slots.overnight}`} /></button> })() : <span className="calendar-day-empty" key={`empty-${index}`} />)}</div><div className="calendar-legend calendar-slot-legend"><span><i className="calendar-slot morning-slot available" /> Morning</span><span><i className="calendar-slot night-slot available" /> Night</span><span><i className="calendar-slot overnight-slot available" /> Overnight</span><span><i className="status-dot hold-dot" /> Pending hold</span><span><i className="status-dot unavailable-dot" /> Unavailable</span></div><div className="panel-note"><ShieldCheck size={17} /><p>Morning, night, and overnight windows are shown separately. Yellow marks morning, green marks night, and red marks overnight; dimmed segments are held or unavailable.</p></div>{error && <p className="booking-api-error">{error}</p>}<button className="button-dark panel-next" disabled={!selectedDate} onClick={() => setStep(2)}>Continue to packages <ArrowRight size={16} /></button></section>}
+        <div className="stepper">{['Date', 'Package', 'Details', 'Review', 'Payment'].map((label, index) => <button key={label} className={step === index + 1 ? 'is-active' : step > index + 1 ? 'is-complete' : ''} onClick={() => step > index + 1 && setStep(index + 1)}>{step > index + 1 && <Check size={13} />}{label}</button>)}</div>
+        {step === 1 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Choose a date</p><h2>Find your date</h2></div><span className="panel-status"><i className="status-dot available-dot" /> Live availability</span></div><div className="calendar-head"><button disabled={calendarMonthPrefix === currentMonthPrefix} onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() - 1, 1))}><ArrowLeft size={16} /></button><strong>{monthLabel}</strong><button onClick={() => setCalendarMonth(new Date(calendarMonth.getFullYear(), calendarMonth.getMonth() + 1, 1))}><ArrowRight size={16} /></button></div><div className="calendar-weekdays">{['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => <span key={day}>{day}</span>)}</div><div className="calendar-grid">{cells.map((date, index) => date ? (() => { const key = toDateKey(date); const status = dateStatus(date); const slots = slotStatusFor(date); const pricing = availabilityPricing[key]; return <button key={key} disabled={status !== 'available'} className={`calendar-day ${status} ${selectedDate === key ? 'selected' : ''}`} onClick={() => setSelectedDate(key)} title={`Morning: ${slots.morning} · Night: ${slots.night} · Overnight: ${slots.overnight}`}><span>{date.getDate()}</span>{pricing?.promoActive && <small className="calendar-promo-mark">%</small>}<i className={`calendar-slot morning-slot ${slots.morning}`} /><i className={`calendar-slot night-slot ${slots.night}`} /><i className={`calendar-slot overnight-slot ${slots.overnight}`} /></button> })() : <span className="calendar-day-empty" key={`empty-${index}`} />)}</div><div className="calendar-legend calendar-slot-legend"><span><i className="calendar-slot morning-slot available" /> Morning</span><span><i className="calendar-slot night-slot available" /> Night</span><span><i className="calendar-slot overnight-slot available" /> Overnight</span><span><i className="status-dot hold-dot" /> Pending hold</span><span><i className="status-dot unavailable-dot" /> Unavailable</span></div><div className="panel-note"><ShieldCheck size={17} /><p>Morning, night, and overnight windows are shown separately. Yellow marks morning, green marks night, and red marks overnight; dimmed segments are held or unavailable.</p></div>{error && <p className="booking-api-error">{error}</p>}<button className="button-dark panel-next" disabled={!selectedDate} onClick={() => setStep(2)}>Continue to packages <ArrowRight size={16} /></button></section>}
         {step === 2 && <section className="booking-panel reveal is-visible">
-          <div className="panel-heading"><div><p className="eyebrow">Step 02</p><h2>Choose your pace</h2></div><span className="panel-status">{formatDisplayDate(selectedDate)}</span></div>
+          <div className="panel-heading"><div><p className="eyebrow">Choose your package</p><h2>Choose your pace</h2></div><span className="panel-status">{formatDisplayDate(selectedDate)}</span></div>
           <div className="booking-package-list">{bookingPackages.map((item) => <button className={`booking-package ${selectedPackageId === item.id ? 'selected' : ''}`} key={item.id} onClick={() => { setSelectedPackageId(item.id); setGuests((current) => Math.min(current, item.capacity)); setShowPackageDetails(true) }}><img className="resort-photo" src={item.image} alt="" /><span className="booking-package-copy"><small>{item.descriptor}</small><strong>{item.name}</strong><span>{item.unit} · {item.priceLabel || 'Starting price'} {item.promo?.active && <del>{money(item.basePrice)}</del>} <b>{money(item.price)}</b></span>{item.promo?.active && <em className="booking-promo-line">{item.promo.name || 'Limited-time promo'} · save {money(item.promo.discountAmount)}</em>}</span><span className="radio-check">{selectedPackageId === item.id && <Check size={14} />}</span></button>)}</div>
           {showPackageDetails && <div className="booking-package-details reveal is-visible" aria-live="polite">
             <div className="booking-package-details-heading"><div><p className="eyebrow">Package details</p><h3>{selectedPackage.name}</h3><p>{selectedPackage.descriptor}</p></div><div className="booking-package-detail-price"><span>{selectedPackage.priceLabel || 'Current price'}</span><strong>{money(selectedPackage.price)}</strong>{selectedPackage.promo?.active && <del>{money(selectedPackage.basePrice)}</del>}</div></div>
@@ -840,9 +835,9 @@ function FunctionalBookingPage({ onBack }: { onBack: () => void }) {
           </div>}
           <div className="booking-actions"><button className="button-quiet" onClick={() => setStep(1)}><ArrowLeft size={16} /> Back</button><button className="button-dark" onClick={() => setStep(3)}>Continue to details <ArrowRight size={16} /></button></div>
         </section>}
-        {step === 3 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Step 03</p><h2>Tell us about you</h2></div><span className="panel-status">Private & secure</span></div><form className="guest-form" onSubmit={(event) => { event.preventDefault(); if (form.name.trim() && form.email.includes('@') && form.phone.trim()) setStep(4) }}><label>Full name<input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Your full name" /></label><div className="form-row"><label>Email address<input type="email" required value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@email.com" /></label><label>Mobile number<input required value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="+63 900 000 0000" /></label></div><div className="guest-count-field"><div><span>Number of guests</span><small>Up to {selectedPackage.capacity} pax</small></div><div className="guest-stepper"><button type="button" onClick={() => setGuests(Math.max(1, guests - 1))}><Minus size={15} /></button><strong>{guests}</strong><button type="button" onClick={() => setGuests(Math.min(selectedPackage.capacity, guests + 1))}><Plus size={15} /></button></div></div><label>Special requests <textarea value={form.requests} onChange={(event) => setForm({ ...form, requests: event.target.value })} placeholder="Tell us anything that would make the stay feel more like yours..." rows={4} /></label><label className="checkbox-label"><input type="checkbox" required /><span>I agree to the booking policies and understand this request is subject to payment verification.</span></label><div className="booking-actions"><button type="button" className="button-quiet" onClick={() => setStep(2)}><ArrowLeft size={16} /> Back</button><button type="submit" className="button-dark">Review request <ArrowRight size={16} /></button></div></form></section>}
-        {step === 4 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Step 04</p><h2>Review your request</h2></div><span className="panel-status"><ShieldCheck size={15} /> Nothing is confirmed yet</span></div><div className="review-list"><div><span>Date</span><strong>{formatDisplayDate(selectedDate)}</strong><button onClick={() => setStep(1)}>Edit</button></div><div><span>Package</span><strong>{selectedPackage.name}</strong><button onClick={() => setStep(2)}>Edit</button></div><div><span>Guest</span><strong>{form.name} · {guests} guests</strong><button onClick={() => setStep(3)}>Edit</button></div><div><span>Contact</span><strong>{form.email}</strong><button onClick={() => setStep(3)}>Edit</button></div></div><div className="review-policy"><Check size={15} /><span>Required down payment: {money(deposit)} ({depositPercent}%). Payment proof is reviewed manually by an authorized administrator.</span></div><div className="booking-actions"><button className="button-quiet" onClick={() => setStep(3)}><ArrowLeft size={16} /> Back</button><button className="button-dark" onClick={() => setStep(5)}>Continue to payment <ArrowRight size={16} /></button></div></section>}
-        {step === 5 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Step 05</p><h2>Submit payment proof</h2></div><span className="panel-status"><ShieldCheck size={15} /> Manual verification</span></div><div className="payment-methods">{['GCash', 'Maya', 'Bank transfer'].map((method) => <button type="button" key={method} className={paymentMethod === method ? 'selected' : ''} onClick={() => setPaymentMethod(method)}><span className="payment-method-icon">{method === 'GCash' ? 'G' : method === 'Maya' ? 'M' : 'B'}</span>{method}<i>{paymentMethod === method && <Check size={13} />}</i></button>)}</div><div className="payment-instructions"><div className="qr-placeholder">{paymentMethod === 'GCash' && paymentSettings.gcash_qr_url ? <img src={paymentSettings.gcash_qr_url} alt="GCash payment QR" /> : paymentMethod === 'Maya' && paymentSettings.maya_qr_url ? <img src={paymentSettings.maya_qr_url} alt="Maya payment QR" /> : paymentMethod === 'Bank transfer' && paymentSettings.bank_qr_url ? <img src={paymentSettings.bank_qr_url} alt="Bank payment QR" /> : <div className="qr-inner"><span>QR</span><small>Configured by admin</small></div>}</div><div><p className="eyebrow">{paymentMethod} instructions</p><p>{paymentMethod === 'Bank transfer' && paymentSettings.bank_account ? paymentSettings.bank_account : 'Scan the configured resort QR code using your banking app, then upload your proof below. Your booking remains pending until staff verification.'}</p><span className="payment-amount">Suggested down payment <strong>{money(deposit)}</strong></span></div></div><div className="payment-fields"><label>Payment reference number<input value={paymentReference} onChange={(event) => setPaymentReference(event.target.value)} placeholder="Enter reference number" /></label><label>Amount paid<input type="number" min="0" value={paymentAmount} onChange={(event) => setPaymentAmount(event.target.value)} placeholder="₱ 0.00" /></label></div><label className="upload-zone"><Upload size={19} /><span>{uploadedFile || 'Upload payment screenshot'}</span><small>PNG, JPG or PDF · max 5 MB</small><input type="file" accept="image/png,image/jpeg,application/pdf" onChange={(event) => { const file = event.target.files?.[0] || null; setPaymentFile(file); setUploadedFile(file?.name || '') }} /></label>{error && <p className="booking-api-error">{error}</p>}<div className="booking-actions"><button className="button-quiet" onClick={() => setStep(4)}><ArrowLeft size={16} /> Back</button><button className="button-dark" onClick={() => { if (!paymentFile || !paymentReference.trim() || Number(paymentAmount) <= 0) { setError('Upload your payment screenshot and enter the payment reference and amount before submitting.'); return } submitBooking() }} disabled={submitting}>{submitting ? 'Submitting…' : 'Send reservation request'} <ArrowRight size={16} /></button></div><p className="payment-disclaimer"><ShieldCheck size={14} /> Uploading proof does not automatically confirm your booking.</p></section>}
+        {step === 3 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Guest details</p><h2>Tell us about you</h2></div><span className="panel-status">Private & secure</span></div><form className="guest-form" onSubmit={(event) => { event.preventDefault(); if (form.name.trim() && form.email.includes('@') && form.phone.trim()) setStep(4) }}><label>Full name<input required value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} placeholder="Your full name" /></label><div className="form-row"><label>Email address<input type="email" required value={form.email} onChange={(event) => setForm({ ...form, email: event.target.value })} placeholder="you@email.com" /></label><label>Mobile number<input required value={form.phone} onChange={(event) => setForm({ ...form, phone: event.target.value })} placeholder="+63 900 000 0000" /></label></div><div className="guest-count-field"><div><span>Number of guests</span><small>Up to {selectedPackage.capacity} pax</small></div><div className="guest-stepper"><button type="button" onClick={() => setGuests(Math.max(1, guests - 1))}><Minus size={15} /></button><strong>{guests}</strong><button type="button" onClick={() => setGuests(Math.min(selectedPackage.capacity, guests + 1))}><Plus size={15} /></button></div></div><label>Special requests <textarea value={form.requests} onChange={(event) => setForm({ ...form, requests: event.target.value })} placeholder="Tell us anything that would make the stay feel more like yours..." rows={4} /></label><label className="checkbox-label"><input type="checkbox" required /><span>I agree to the booking policies and understand this request is subject to payment verification.</span></label><div className="booking-actions"><button type="button" className="button-quiet" onClick={() => setStep(2)}><ArrowLeft size={16} /> Back</button><button type="submit" className="button-dark">Review request <ArrowRight size={16} /></button></div></form></section>}
+        {step === 4 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Review</p><h2>Review your request</h2></div><span className="panel-status"><ShieldCheck size={15} /> Nothing is confirmed yet</span></div><div className="review-list"><div><span>Date</span><strong>{formatDisplayDate(selectedDate)}</strong><button onClick={() => setStep(1)}>Edit</button></div><div><span>Package</span><strong>{selectedPackage.name}</strong><button onClick={() => setStep(2)}>Edit</button></div><div><span>Guest</span><strong>{form.name} · {guests} guests</strong><button onClick={() => setStep(3)}>Edit</button></div><div><span>Contact</span><strong>{form.email}</strong><button onClick={() => setStep(3)}>Edit</button></div></div><div className="review-policy"><Check size={15} /><span>Required down payment: {money(deposit)} ({depositPercent}%). Payment proof is reviewed manually by an authorized administrator.</span></div><div className="booking-actions"><button className="button-quiet" onClick={() => setStep(3)}><ArrowLeft size={16} /> Back</button><button className="button-dark" onClick={() => setStep(5)}>Continue to payment <ArrowRight size={16} /></button></div></section>}
+        {step === 5 && <section className="booking-panel reveal is-visible"><div className="panel-heading"><div><p className="eyebrow">Payment</p><h2>Submit payment proof</h2></div><span className="panel-status"><ShieldCheck size={15} /> Manual verification</span></div><div className="payment-methods">{['GCash', 'Maya', 'Bank transfer'].map((method) => <button type="button" key={method} className={paymentMethod === method ? 'selected' : ''} onClick={() => setPaymentMethod(method)}><span className="payment-method-icon">{method === 'GCash' ? 'G' : method === 'Maya' ? 'M' : 'B'}</span>{method}<i>{paymentMethod === method && <Check size={13} />}</i></button>)}</div><div className="payment-instructions"><div className="qr-placeholder">{paymentMethod === 'GCash' && paymentSettings.gcash_qr_url ? <img src={paymentSettings.gcash_qr_url} alt="GCash payment QR" /> : paymentMethod === 'Maya' && paymentSettings.maya_qr_url ? <img src={paymentSettings.maya_qr_url} alt="Maya payment QR" /> : paymentMethod === 'Bank transfer' && paymentSettings.bank_qr_url ? <img src={paymentSettings.bank_qr_url} alt="Bank payment QR" /> : <div className="qr-inner"><span>QR</span><small>Configured by admin</small></div>}</div><div><p className="eyebrow">{paymentMethod} instructions</p><p>{paymentMethod === 'Bank transfer' && paymentSettings.bank_account ? paymentSettings.bank_account : 'Scan the configured resort QR code using your banking app, then upload your proof below. Your booking remains pending until staff verification.'}</p><span className="payment-amount">Suggested down payment <strong>{money(deposit)}</strong></span></div></div><div className="payment-fields"><label>Payment reference number<input value={paymentReference} onChange={(event) => setPaymentReference(event.target.value)} placeholder="Enter reference number" /></label><label>Amount paid<input type="number" min="0" value={paymentAmount} onChange={(event) => setPaymentAmount(event.target.value)} placeholder="₱ 0.00" /></label></div><label className="upload-zone"><Upload size={19} /><span>{uploadedFile || 'Upload payment screenshot'}</span><small>PNG, JPG or PDF · max 5 MB</small><input type="file" accept="image/png,image/jpeg,application/pdf" onChange={(event) => { const file = event.target.files?.[0] || null; setPaymentFile(file); setUploadedFile(file?.name || '') }} /></label>{error && <p className="booking-api-error">{error}</p>}<div className="booking-actions"><button className="button-quiet" onClick={() => setStep(4)}><ArrowLeft size={16} /> Back</button><button className="button-dark" onClick={() => { if (!paymentFile || !paymentReference.trim() || Number(paymentAmount) <= 0) { setError('Upload your payment screenshot and enter the payment reference and amount before submitting.'); return } submitBooking() }} disabled={submitting}>{submitting ? 'Submitting…' : 'Send reservation request'} <ArrowRight size={16} /></button></div><p className="payment-disclaimer"><ShieldCheck size={14} /> Uploading proof does not automatically confirm your booking.</p></section>}
       </div>
       <aside className="booking-summary-card"><div className="summary-image"><img className="resort-photo" src={selectedPackage.image} alt={selectedPackage.name} /><span>Live request</span></div><div className="summary-body"><p className="eyebrow">Your request</p><h3>{selectedPackage.name}</h3><div className="summary-row"><span>Date</span><strong>{formatDisplayDate(selectedDate)}</strong></div><div className="summary-row"><span>Guests</span><strong>{guests} people</strong></div><div className="summary-row"><span>Check-in / out</span><strong>{selectedPackage.id === 'overnight' ? '2:00 PM / 11:00 AM' : '9:00 AM / 6:00 PM'}</strong></div><div className="summary-divider" />{selectedPackage.promo?.active && <div className="summary-row summary-promo"><span>Promo savings</span><strong>-{money(selectedPackage.promo.discountAmount)}</strong></div>}<div className="summary-row"><span>Total amount</span><strong>{money(selectedPackage.price)}</strong></div><div className="summary-row"><span>Required down payment · {depositPercent}%</span><strong>{money(deposit)}</strong></div><div className="summary-total"><span>Balance after actual payment</span><strong>{money(remaining)}</strong></div><p className="summary-payment-note">The down payment is shown as a requirement only. It is not deducted until you enter a payment amount and the resort verifies it.</p><div className="summary-trust"><ShieldCheck size={16} /><span>Your information is private and only used to process this reservation.</span></div></div></aside>
     </div>
