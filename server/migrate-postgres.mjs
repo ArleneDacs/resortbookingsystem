@@ -57,6 +57,8 @@ async function main() {
     await client.query('BEGIN')
     const schema = await fs.readFile(path.join(__dirname, 'schema.postgres.sql'), 'utf8')
     await client.query(schema)
+    await client.query('ALTER TABLE payment_proofs ADD COLUMN IF NOT EXISTS file_data BYTEA')
+    await client.query('ALTER TABLE payment_proofs ADD COLUMN IF NOT EXISTS original_name TEXT')
 
     for (const role of ['owner', 'administrator', 'staff']) {
       await client.query('INSERT INTO roles (name, created_at) VALUES ($1, $2) ON CONFLICT (name) DO NOTHING', [role, now])

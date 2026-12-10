@@ -107,7 +107,16 @@ CREATE TABLE IF NOT EXISTS payment_proofs (
   mime_type TEXT NOT NULL,
   file_size BIGINT NOT NULL,
   checksum TEXT NOT NULL,
+  file_data BYTEA,
+  original_name TEXT,
   created_at TIMESTAMPTZ NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS resort_media (
+  key TEXT PRIMARY KEY,
+  data BYTEA NOT NULL,
+  mime_type TEXT NOT NULL,
+  updated_at TIMESTAMPTZ NOT NULL
 );
 
 CREATE TABLE IF NOT EXISTS temporary_booking_holds (

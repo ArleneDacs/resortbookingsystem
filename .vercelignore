@@ -2,6 +2,8 @@ node_modules/
 dist/
 data/
 storage/
-server/
+server/index.mjs
+server/migrate-postgres.mjs
+server/schema.postgres.sql
 docs/
 .git/
